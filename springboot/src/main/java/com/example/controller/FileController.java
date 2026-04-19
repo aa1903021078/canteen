@@ -24,7 +24,18 @@ public class FileController {
 
     private static final Logger log = LoggerFactory.getLogger(FileController.class);
 
-    private static final String filePath = System.getProperty("user.dir") + "/files/";
+    private static final String filePath;
+    
+    static {
+        // 兼容不同的工作目录：优先使用 springboot/files/，否则使用 files/
+        String dir = System.getProperty("user.dir");
+        java.io.File f = new java.io.File(dir + "/springboot/files/");
+        if (f.exists() || !new java.io.File(dir + "/files/").exists()) {
+            filePath = dir + "/springboot/files/";
+        } else {
+            filePath = dir + "/files/";
+        }
+    }
 
     @Value("${fileBaseUrl:}")
     private String fileBaseUrl;
@@ -54,12 +65,17 @@ public class FileController {
      * 获取文件
      */
     @GetMapping("/download/{fileName}")
-    public void download(@PathVariable String fileName, HttpServletResponse response) {
+    public void download(@PathVariable String fileName, @RequestParam(defaultValue = "false") Boolean download, HttpServletResponse response) {
         OutputStream os;
         try {
             if (StrUtil.isNotEmpty(fileName)) {
-                response.addHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(fileName, StandardCharsets.UTF_8));
-                response.setContentType("application/octet-stream");
+                String mimeType = FileUtil.getMimeType(fileName);
+                if (mimeType == null || download) {
+                    mimeType = "application/octet-stream";
+                }
+                response.setContentType(mimeType);
+                String disposition = download ? "attachment" : "inline";
+                response.addHeader("Content-Disposition", disposition + ";filename=" + URLEncoder.encode(fileName, StandardCharsets.UTF_8));
                 byte[] bytes = FileUtil.readBytes(filePath + fileName);
                 os = response.getOutputStream();
                 os.write(bytes);

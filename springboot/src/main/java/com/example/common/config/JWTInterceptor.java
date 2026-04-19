@@ -11,6 +11,7 @@ import com.example.common.enums.RoleEnum;
 import com.example.entity.Account;
 import com.example.exception.CustomException;
 import com.example.service.AdminService;
+import com.example.service.BusinessService;
 import com.example.service.StudentService;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
@@ -27,6 +28,8 @@ public class JWTInterceptor implements HandlerInterceptor {
     @Resource
     private AdminService adminService;
     @Resource
+    private BusinessService businessService;
+    @Resource
     private StudentService studentService;
 
     @Override
@@ -35,7 +38,7 @@ public class JWTInterceptor implements HandlerInterceptor {
         String token = request.getHeader(Constants.TOKEN);
         if (ObjectUtil.isNull(token)) {
             // 如果没拿到，那么再从请求参数里拿一次
-            request.getParameter(Constants.TOKEN);
+            token = request.getParameter(Constants.TOKEN);
         }
         // 2. 开始执行认证
         if (ObjectUtil.isNull(token)) {
@@ -49,6 +52,9 @@ public class JWTInterceptor implements HandlerInterceptor {
             // 根据用户角色判断用户属于哪个数据库表 然后查询用户数据
             if (RoleEnum.ADMIN.name().equals(role)) {
                 account = adminService.selectById(Integer.valueOf(userId));
+            }
+            if (RoleEnum.BUSINESS.name().equals(role)) {
+                account = businessService.selectById(Integer.valueOf(userId));
             }
             if (RoleEnum.STUDENT.name().equals(role)) {
                 account = studentService.selectById(Integer.valueOf(userId));

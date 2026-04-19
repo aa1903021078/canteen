@@ -7,6 +7,7 @@ import com.example.common.Constants;
 import com.example.common.enums.RoleEnum;
 import com.example.entity.Account;
 import com.example.service.AdminService;
+import com.example.service.BusinessService;
 import com.example.service.StudentService;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.Resource;
@@ -29,14 +30,18 @@ public class TokenUtils {
     @Resource
     private AdminService adminService;
     @Resource
+    private BusinessService businessService;
+    @Resource
     private StudentService studentService;
 
     private static AdminService staticAdminService;
+    private static BusinessService staticBusinessService;
     private static StudentService staticStudentService;
 
     @PostConstruct
     public void init() {
         staticAdminService = adminService;
+        staticBusinessService = businessService;
         staticStudentService = studentService;
     }
 
@@ -63,6 +68,9 @@ public class TokenUtils {
             String role = userRole[1];
             if (RoleEnum.ADMIN.name().equals(role)) {
                 return staticAdminService.selectById(userId);
+            }
+            if (RoleEnum.BUSINESS.name().equals(role)) {
+                return staticBusinessService.selectById(userId);
             }
             if (RoleEnum.STUDENT.name().equals(role)) {
                 return staticStudentService.selectById(userId);

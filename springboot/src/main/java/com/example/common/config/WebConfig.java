@@ -18,7 +18,10 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         // 映射文件访问路径到实际文件存储路径
-        String filePath = System.getProperty("user.dir") + "/files/";
+        String dir = System.getProperty("user.dir");
+        java.io.File f = new java.io.File(dir + "/springboot/files/");
+        String filePath = (f.exists() || !new java.io.File(dir + "/files/").exists())
+                ? dir + "/springboot/files/" : dir + "/files/";
         registry.addResourceHandler("/files/**")
                 .addResourceLocations("file:" + filePath);
     }

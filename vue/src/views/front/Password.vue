@@ -58,7 +58,7 @@ const updatePassword = () => {
       request.put('/updatePassword', data.user).then(res => {
         if (res.code === '200') {
           ElMessage.success('保存成功')
-          setInterval(() => {
+          setTimeout(() => {
             logout()
           }, 500)
         } else {

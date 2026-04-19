@@ -12,6 +12,7 @@
         <el-form-item prop="role">
           <el-select size="large" v-model="data.form.role" placeholder="请选择角色">
             <el-option value="ADMIN" label="管理员"></el-option>
+            <el-option value="BUSINESS" label="商户"></el-option>
             <el-option value="STUDENT" label="学生"></el-option>
           </el-select>
         </el-form-item>
@@ -49,26 +50,26 @@ const data = reactive({
 const formRef = ref()
 
 const login = () => {
-  formRef.value.validate(valid => {
-    if (valid) { // 表示表单校验通过
-      request.post('/login', data.form).then(res => {
-        if (res.code === '200') {
-          ElMessage.success('登录成功')
-          // 存储用户信息到浏览器的缓存
-          localStorage.setItem('xm-user', JSON.stringify(res.data))
-          setInterval(() => {
-            if ('ADMIN' === res.data.role) {
-              location.href = '/manager/home'
-            } else {
-              location.href = '/front/home'
-            }
-          }, 500)
-        } else {
-          ElMessage.error(res.msg)
-        }
-      })
-    }
-  })
+  formRef.value.validate().then(() => {
+    request.post('/login', data.form).then(res => {
+      if (res.code === '200') {
+        ElMessage.success('登录成功')
+        // 存储用户信息到浏览器的缓存
+        localStorage.setItem('xm-user', JSON.stringify(res.data))
+        setTimeout(() => {
+          if ('ADMIN' === res.data.role) {
+            location.href = '/manager/home'
+          } else if ('BUSINESS' === res.data.role) {
+            location.href = '/manager/home'
+          } else {
+            location.href = '/front/home'
+          }
+        }, 500)
+      } else {
+        ElMessage.error(res.msg)
+      }
+    })
+  }).catch(() => {})
 }
 </script>
 

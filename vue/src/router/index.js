@@ -10,6 +10,7 @@ const router = createRouter({
       children: [
         { path: 'home', meta: { name: '系统首页' }, component: () => import('@/views/manager/Home.vue'),  },
         { path: 'admin', meta: { name: '管理员信息' }, component: () => import('@/views/manager/Admin.vue'), },
+        { path: 'business', meta: { name: '商户信息' }, component: () => import('@/views/manager/Business.vue'), },
         { path: 'notice', meta: { name: '系统公告' }, component: () => import('@/views/manager/Notice.vue'), },
         { path: 'person', meta: { name: '个人资料' }, component: () => import('@/views/manager/Person.vue'), },
         { path: 'password', meta: { name: '修改密码' }, component: () => import('@/views/manager/Password.vue'), },

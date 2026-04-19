@@ -18,6 +18,12 @@
       <el-form-item prop="name" label="姓名">
         <el-input v-model="data.user.name" placeholder="请输入姓名"></el-input>
       </el-form-item>
+      <el-form-item v-if="data.user.role === 'BUSINESS'" prop="shopName" label="店铺名称">
+        <el-input v-model="data.user.shopName" placeholder="请输入店铺名称"></el-input>
+      </el-form-item>
+      <el-form-item v-if="data.user.role === 'BUSINESS'" prop="address" label="地址">
+        <el-input v-model="data.user.address" placeholder="请输入地址"></el-input>
+      </el-form-item>
       <el-form-item prop="phone" label="电话">
         <el-input v-model="data.user.phone" placeholder="请输入电话"></el-input>
       </el-form-item>
@@ -48,8 +54,14 @@ const handleFileUpload = (res) => {
 
 const emit = defineEmits(['updateUser'])
 const update = () => {
+  let url = ''
   if (data.user.role === 'ADMIN') {
-    request.put('/admin/update', data.user).then(res => {
+    url = '/admin/update'
+  } else if (data.user.role === 'BUSINESS') {
+    url = '/business/update'
+  }
+  if (url) {
+    request.put(url, data.user).then(res => {
       if (res.code === '200') {
         ElMessage.success('保存成功')
         localStorage.setItem('xm-user', JSON.stringify(data.user))

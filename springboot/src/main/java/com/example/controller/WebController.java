@@ -4,6 +4,7 @@ import com.example.common.Result;
 import com.example.common.enums.RoleEnum;
 import com.example.entity.Account;
 import com.example.service.AdminService;
+import com.example.service.BusinessService;
 import com.example.service.StudentService;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.*;
@@ -13,6 +14,8 @@ public class WebController {
 
     @Resource
     private AdminService adminService;
+    @Resource
+    private BusinessService businessService;
     @Resource
     private StudentService studentService;
 
@@ -32,6 +35,9 @@ public class WebController {
         Account loginAccount = null;
         if (RoleEnum.ADMIN.name().equals(account.getRole())) {
             loginAccount = adminService.login(account);
+        }
+        if (RoleEnum.BUSINESS.name().equals(account.getRole())) {
+            loginAccount = businessService.login(account);
         }
         if (RoleEnum.STUDENT.name().equals(account.getRole())) {
             loginAccount = studentService.login(account);
@@ -55,6 +61,9 @@ public class WebController {
     public Result updatePassword(@RequestBody Account account) {
         if (RoleEnum.ADMIN.name().equals(account.getRole())) {
             adminService.updatePassword(account);
+        }
+        if (RoleEnum.BUSINESS.name().equals(account.getRole())) {
+            businessService.updatePassword(account);
         }
         if (RoleEnum.STUDENT.name().equals(account.getRole())) {
             studentService.updatePassword(account);

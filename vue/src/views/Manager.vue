@@ -43,26 +43,27 @@
               <el-icon><Menu /></el-icon>
               <span>信息管理</span>
             </template>
-            <el-menu-item index="/manager/sideshow">轮播图管理</el-menu-item>
-            <el-menu-item index="/manager/category">菜品分类</el-menu-item>
+            <el-menu-item v-if="data.user.role === 'ADMIN'" index="/manager/sideshow">轮播图管理</el-menu-item>
+            <el-menu-item v-if="data.user.role === 'ADMIN'" index="/manager/category">菜品分类</el-menu-item>
             <el-menu-item index="/manager/dish">菜品管理</el-menu-item>
             <el-menu-item index="/manager/dishItem">学生点单</el-menu-item>
             <el-menu-item index="/manager/orders">订单管理</el-menu-item>
             <el-menu-item index="/manager/comment">评价管理</el-menu-item>
-            <el-menu-item index="/manager/information">资讯管理</el-menu-item>
-            <el-menu-item index="/manager/feedback">反馈建议</el-menu-item>
-            <el-menu-item index="/manager/notice">系统公告</el-menu-item>
-            <el-menu-item index="/manager/praise">点赞管理</el-menu-item>
-            <el-menu-item index="/manager/collect">收藏管理</el-menu-item>
-            <el-menu-item index="/manager/history">浏览记录</el-menu-item>
-            <el-menu-item index="/manager/aiService">AI客服</el-menu-item>
+            <el-menu-item v-if="data.user.role === 'ADMIN'" index="/manager/information">资讯管理</el-menu-item>
+            <el-menu-item v-if="data.user.role === 'ADMIN'" index="/manager/feedback">反馈建议</el-menu-item>
+            <el-menu-item v-if="data.user.role === 'ADMIN'" index="/manager/notice">系统公告</el-menu-item>
+            <el-menu-item v-if="data.user.role === 'ADMIN'" index="/manager/praise">点赞管理</el-menu-item>
+            <el-menu-item v-if="data.user.role === 'ADMIN'" index="/manager/collect">收藏管理</el-menu-item>
+            <el-menu-item v-if="data.user.role === 'ADMIN'" index="/manager/history">浏览记录</el-menu-item>
+            <el-menu-item v-if="data.user.role === 'ADMIN'" index="/manager/aiService">AI客服</el-menu-item>
           </el-sub-menu>
-          <el-sub-menu index="2">
+          <el-sub-menu v-if="data.user.role === 'ADMIN'" index="2">
             <template #title>
               <el-icon><Menu /></el-icon>
               <span>用户管理</span>
             </template>
             <el-menu-item index="/manager/admin">管理员信息</el-menu-item>
+            <el-menu-item index="/manager/business">商户信息</el-menu-item>
             <el-menu-item index="/manager/student">学生信息</el-menu-item>
           </el-sub-menu>
         </el-menu>

@@ -64,7 +64,7 @@ const register = () => {
       request.post('/register', data.form).then(res => {
         if (res.code === '200') {
           ElMessage.success('注册成功')
-          setInterval(() => {
+          setTimeout(() => {
             location.href = '/login'
           }, 500)
         } else {
